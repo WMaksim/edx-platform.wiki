@@ -16,7 +16,7 @@
 
 ### 2. Configurer la réplication
 
-`nano /etc/mongod.conf`
+`nano /etc/mongod.conf`<br>
 <br>
 ajouter aux lignes :<br>
 <br>
@@ -41,33 +41,33 @@ Si l'arbitre est sur le même serveur que le secondary alors sur le secondary il
 `rs.initiate()`<br>
 `rs.add('<adresse IP du serveur secondary>')` <br>
 
-ATTENTION : si l'arbitre est sur le même serveur que le secondary ne pas oublié de rajouter le port ---->  `rs.addArb('<adresse IP du serveur Arbitre>:27018')`
-
-`exit`
+ATTENTION : si l'arbitre est sur le même serveur que le secondary ne pas oublié de rajouter le port : <br> 
+`rs.addArb('<adresse IP du serveur Arbitre>:27018')`<br>
+`exit`<br>
 
 ### 5. Sur le/les serveur.s Secondary :
 
-`mongo`
-`rs.secondaryOk()`
+`mongo`<br>
+`rs.secondaryOk()`<br>
 
 ### 6. Pour changer le nom du "replication set" (Changer le replication set) :
 
-`systemctl stop mongod`
-`nano /etc/mongod.conf`
+`systemctl stop mongod`<br>
+`nano /etc/mongod.conf`<br>
 
 Commanter les lignes :
 
 `replication:`                                 --->  `#replication:`                     
 `  replSetName: <Le nom du replication set>`   --->  `#  replSetName: <Le nom du replication set>`
 
-sauvegarder et quitter.
+Sauvegarder et quitter.<br>
 
-`systemctl start mongod`
-`mongo`
-`use local;`
-`db.dropDatabase()`
-`exit`
-`systemctl stop mongod`
+`systemctl start mongod`<br>
+`mongo`<br>
+`use local;`<br>
+`db.dropDatabase()`<br>
+`exit`<br>
+`systemctl stop mongod`<br>
 
 Réouvrir le fichier /etc/mongod.conf :
 
@@ -87,58 +87,58 @@ Sauvegarder et quitter.
 
 Si ce message arrive quand on fait `rs.add()` il faut vérifier la version de la machine qu'on essaye d'ajouter et de la machine "primary" :
 
-{
-	"ok" : 0,
-	"errmsg" : "Quorum check failed because not enough voting nodes responded; required 2 but only the following 1 voting nodes responded: 172.16.4.129:27017; the following nodes did not respond affirmatively: 172.16.5.132:27017 failed with Server min and max wire version are incompatible (7,7) with client min wire version (6,6)",
-	"code" : 74,
-	"codeName" : "NodeNotFound",
-	"operationTime" : Timestamp(1632902466, 1),
-	"$clusterTime" : {
-		"clusterTime" : Timestamp(1632902466, 1),
-		"signature" : {
-			"hash" : BinData(0,"AAAAAAAAAAAAAAAAAAAAAAAAAAA="),
-			"keyId" : NumberLong(0)
-		}
-	}
-}
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;	"ok" : 0,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;	"errmsg" : "Quorum check failed because not enough voting nodes responded; required 2 but only the following 1 voting nodes<br> responded: 172.16.4.129:27017; the following nodes did not respond affirmatively: 172.16.5.132:27017 failed with Server min and max wire<br> version are incompatible (7,7) with client min wire version (6,6)",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;	"code" : 74,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;	"codeName" : "NodeNotFound",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;	"operationTime" : Timestamp(1632902466, 1),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;	"$clusterTime" : {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		"clusterTime" : Timestamp(1632902466, 1),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		"signature" : {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			"hash" : BinData(0,"AAAAAAAAAAAAAAAAAAAAAAAAAAA="),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			"keyId" : NumberLong(0)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;	}<br>
+}<br>
 
 Si MongoDb ne veux pas se lancer car `Failed global initialization: FileNotOpen: Failed to open "/var/log/mongodb/mongod.log"` :
 
-* mongod.service - MongoDB Database Server
-     Loaded: loaded (/lib/systemd/system/mongod.service; enabled; vendor preset: enabled)
-     Active: failed (Result: exit-code) since Wed 2021-09-29 11:31:42 UTC; 1s ago
-       Docs: https://docs.mongodb.org/manual
-    Process: 13441 ExecStart=/usr/bin/mongod --config /etc/mongod.conf (code=exited, status=1/FAILURE)
-   Main PID: 13441 (code=exited, status=1/FAILURE)
+* mongod.service - MongoDB Database Server<br>
+ &nbsp;&nbsp;    Loaded: loaded (/lib/systemd/system/mongod.service; enabled; vendor preset: enabled)<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;  Active: failed (Result: exit-code) since Wed 2021-09-29 11:31:42 UTC; 1s ago<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      Docs: https://docs.mongodb.org/manual<br>
+ &nbsp;   Process: 13441 ExecStart=/usr/bin/mongod --config /etc/mongod.conf (code=exited, status=1/FAILURE)<br>
+   Main PID: 13441 (code=exited, status=1/FAILURE)<br>
 
-Sep 29 11:31:42 db-pprod-replica-koa2 systemd[1]: Started MongoDB Database Server.
-Sep 29 11:31:42 db-pprod-replica-koa2 mongod[13441]: 2021-09-29T11:31:42.196+0000 F CONTROL  [main] Failed global initialization: FileNotOpen: Failed to open "/var/log/mongodb/mongod.log"
-Sep 29 11:31:42 db-pprod-replica-koa2 systemd[1]: mongod.service: Main process exited, code=exited, status=1/FAILURE
-Sep 29 11:31:42 db-pprod-replica-koa2 systemd[1]: mongod.service: Failed with result 'exit-code'
+Sep 29 11:31:42 db-pprod-replica-koa2 systemd[1]: Started MongoDB Database Server.<br>
+Sep 29 11:31:42 db-pprod-replica-koa2 mongod[13441]: 2021-09-29T11:31:42.196+0000 F CONTROL  [main] Failed global initialization:<br> FileNotOpen: Failed to open "/var/log/mongodb/mongod.log"<br>
+Sep 29 11:31:42 db-pprod-replica-koa2 systemd[1]: mongod.service: Main process exited, code=exited, status=1/FAILURE<br>
+Sep 29 11:31:42 db-pprod-replica-koa2 systemd[1]: mongod.service: Failed with result 'exit-code'<br>
 
-Alors :
+Alors :<br>
 
-`chown mongodb:mongodb /var/log/mongodb/mongodb.log`
+`chown mongodb:mongodb /var/log/mongodb/mongodb.log`<br>
 
-Après un reboot il faut taper ces commandes :
+Après un reboot il faut taper ces commandes :<br>
 
-`mongod --fork --logpath /var/log/mongod.log -f /etc/mongod.conf `
-`mongod --fork --logpath /var/log/mongod2.log --port 27018 --replSet <nom du replication set> --bind_ip <adresse ip du secondary>`
+`mongod --fork --logpath /var/log/mongod.log -f /etc/mongod.conf `<br>
+`mongod --fork --logpath /var/log/mongod2.log --port 27018 --replSet <nom du replication set> --bind_ip <adresse ip du secondary>`<br>
 
-Pour passer un Primary en Secondary : 
+Pour passer un Primary en Secondary : <br>
 
-`mongo`
-`rs.setpDown()`
+`mongo`<br>
+`rs.setpDown()`<br>
 
 # II. Réplication de base de BDD mysql master / master
 
-## Installer mysql :
+## 1. Installer mysql :
 
 `apt-get install mysql-server mysql-client`
 
-## Configurer mysql :
+## 2. Configurer mysql :
 
-## Sur serveur A et B :
+**Sur serveur A et B :**
 
 `nano /etc/mysql/mysql.conf.d/mysqld.cnf`
 
@@ -166,13 +166,13 @@ Sauvegarder et quitter.
 
 Utiliser le même nom et mot de passe d'utilisateur sur les deux serveurs.
 
-## Sur serveur A :
+**Sur serveur A :**
 
 `show master status;`
 
 Noter le numéro sous 'position', et le nom sous 'File'.
 
-## Sur serveur B :
+**Sur serveur B :**
 
 `stop slave;`
 `CHANGE MASTER TO GET_MASTER_PUBLIC_KEY=1;`
@@ -186,7 +186,7 @@ Noter le nombre de Warnings.
 
 Noter le numéro sous 'position', et le nom sous 'File'.
 
-## Sur serveur A :
+**Sur serveur A :**
 
 `stop slave;`
 `CHANGE MASTER TO GET_MASTER_PUBLIC_KEY=1;`
@@ -197,14 +197,14 @@ Noter le nombre de Warnings.
 `CHANGE MASTER TO MASTER_HOST = '<adresse IP du serveur B>', MASTER_USER = '<Nom de l'utilisateur de réplication>', MASTER_PASSWORD = '<mot de passe de l'utilisateur de réplication>', MASTER_LOG_FILE = '<Nom noté du serveur B>', MASTER_LOG_POS = (numéro noté du serveur B);`
 `start slave;`
 
-## Tester la réplication :
+## 3. Tester la réplication :
 
-## Sur serveur A :
+**Sur serveur A :**
 
 `create database example;`
 `create table example.dummy (`id` varchar(10));`
 
-## Sur serveur B :
+**Sur serveur B :**
 
 `show tables in example;`
 
@@ -221,7 +221,7 @@ Refaire cette manip mais en commençant par le serveur B et en terminant sur le 
 
 ## Erreurs possibles/Debugage :
 
-Si la réplication ne marche pas, écrire `show slave status \G;` :
+**1. Si la réplication ne marche pas, écrire `show slave status \G;` :**
 
 Si alors ces deux lignes s'affiche comme ça :
 
@@ -234,13 +234,13 @@ Alors :
 `SET GLOBAL SQL_SLAVE_SKIP_COUNTER = 1;`  (=1 ou plus si nécéssaire) [nombre d'action que slave va skip]    ATTENTION : si le nombre dépasse le nécessaire alors certaines action ne se ferons pas par le slave!!!
 `start slave;`
 
-Si il y a des problèmes a lancer le slave `start slave;` avec cette erreur :
+**2. Si il y a des problèmes a lancer le slave `start slave;` avec cette erreur :**
 
 ERROR 1201 (HY000): Could not initialize master info structure; more error messages can be found in the MySQL error log
 
 alors essayer `reset slave;`
 
-Si lors d'installation on rencontre cette erreur :
+**3. Si lors d'installation on rencontre cette erreur :**
 
 Errors were encountered while processing:
  mysql-server-8.0
