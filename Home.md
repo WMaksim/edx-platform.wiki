@@ -41,7 +41,7 @@ Si l'arbitre est sur le même serveur que le secondary alors sur le secondary il
 `rs.initiate()`<br>
 `rs.add('<adresse IP du serveur secondary>')` <br>
 
-ATTENTION : si l'arbitre est sur le même serveur que le secondary ne pas oublié de rajouter le port : <br> 
+**ATTENTION : si l'arbitre est sur le même serveur que le secondary ne pas oublié de rajouter le port :** <br> 
 `rs.addArb('<adresse IP du serveur Arbitre>:27018')`<br>
 `exit`<br>
 
@@ -144,97 +144,97 @@ Pour passer un Primary en Secondary : <br>
 
 changer ces lignes :
 
-`bind-address            = 127.0.0.1`
-`#mysqlx-bind-address    = 127.0.0.1`
-`#server-id              = 1`
-`#log_bin                = /var/log/mysql/mysql-bin.log`
+`bind-address            = 127.0.0.1`<br>
+`#mysqlx-bind-address    = 127.0.0.1`<br>
+`#server-id              = 1`<br>
+`#log_bin                = /var/log/mysql/mysql-bin.log`<br>
+<br>
+<br>
+`bind-address            = "adresse du serveur"`<br>
+`mysqlx-bind-address     = 127.0.0.1`<br>
+`server-id               = (1 sur serveur A et 2 sur serveur B)`<br>
+`log_bin                 = /var/log/mysql/mysql-bin.log`<br>
 
+Sauvegarder et quitter.<br>
 
-`bind-address            = "adresse du serveur"`
-`mysqlx-bind-address     = 127.0.0.1`
-`server-id               = (1 sur serveur A et 2 sur serveur B)`
-`log_bin                 = /var/log/mysql/mysql-bin.log`
-
-Sauvegarder et quitter.
-
-`systemctl restart mysql`
-`systemctl status mysql`
-`mysql`
-
-`create user '<choisir un nom pour l'utilisateur de réplication>'@'%' identified by '<choisir un mot de passe pour l'utilisateur de réplication>';`
+`systemctl restart mysql`<br>
+`systemctl status mysql`<br>
+`mysql`<br>
+`create user '<choisir un nom pour l'utilisateur de réplication>'@'%' identified by '<choisir un mot de passe pour l'utilisateur de réplication>';`<br>
 `grant replication slave on *.* to '<nom de l'utilisateur>'@'%';`
 
 Utiliser le même nom et mot de passe d'utilisateur sur les deux serveurs.
 
 **Sur serveur A :**
 
-`show master status;`
+`show master status;`<br>
 
 Noter le numéro sous 'position', et le nom sous 'File'.
 
 **Sur serveur B :**
 
-`stop slave;`
-`CHANGE MASTER TO GET_MASTER_PUBLIC_KEY=1;`
+`stop slave;`<br>
+`CHANGE MASTER TO GET_MASTER_PUBLIC_KEY=1;`<br>
 
 Noter le nombre de Warnings.
 
-`SET GLOBAL SQL_SLAVE_SKIP_COUNTER = <Le nombre de warnings>;`
-`CHANGE MASTER TO MASTER_HOST = '<adresse IP du serveur A>', MASTER_USER = '<Nom de l'utilisateur de réplication>', MASTER_PASSWORD = '<mot de passe de l'utilisateur de réplication>', MASTER_LOG_FILE = '<Nom noté du serveur A>', MASTER_LOG_POS = <numéro noté du serveur A>;`
-`start slave;`
-`show master status;`
+`SET GLOBAL SQL_SLAVE_SKIP_COUNTER = <Le nombre de warnings>;`<br>
+`CHANGE MASTER TO MASTER_HOST = '<adresse IP du serveur A>', MASTER_USER = '<Nom de l'utilisateur de réplication>', MASTER_PASSWORD = '<mot de passe de l'utilisateur de réplication>', MASTER_LOG_FILE = '<Nom noté du serveur A>', MASTER_LOG_POS = <numéro noté du serveur A>;`<br>
+`start slave;`<br>
+`show master status;`<br>
 
 Noter le numéro sous 'position', et le nom sous 'File'.
 
 **Sur serveur A :**
 
-`stop slave;`
-`CHANGE MASTER TO GET_MASTER_PUBLIC_KEY=1;`
+`stop slave;`<br>
+`CHANGE MASTER TO GET_MASTER_PUBLIC_KEY=1;`<br>
 
 Noter le nombre de Warnings.
 
-`SET GLOBAL SQL_SLAVE_SKIP_COUNTER = <Le nombre de warnings>;`
-`CHANGE MASTER TO MASTER_HOST = '<adresse IP du serveur B>', MASTER_USER = '<Nom de l'utilisateur de réplication>', MASTER_PASSWORD = '<mot de passe de l'utilisateur de réplication>', MASTER_LOG_FILE = '<Nom noté du serveur B>', MASTER_LOG_POS = (numéro noté du serveur B);`
-`start slave;`
+`SET GLOBAL SQL_SLAVE_SKIP_COUNTER = <Le nombre de warnings>;`<br>
+`CHANGE MASTER TO MASTER_HOST = '<adresse IP du serveur B>', MASTER_USER = '<Nom de l'utilisateur de réplication>', MASTER_PASSWORD = '<mot de passe de l'utilisateur de réplication>', MASTER_LOG_FILE = '<Nom noté du serveur B>', MASTER_LOG_POS = (numéro noté du serveur B);`<br>
+`start slave;`<br>
 
 ## 3. Tester la réplication :
 
 **Sur serveur A :**
 
-`create database example;`
-`create table example.dummy (`id` varchar(10));`
+`create database example;`<br>
+<p>create table example.dummy (`id` varchar(10));</p><br>
 
 **Sur serveur B :**
 
-`show tables in example;`
+`show tables in example;`<br>
 
 Si cela s'affiche comme ça tout est bon :
 
-+-------------------+
-| Tables_in_example |
-+-------------------+
-| dummy             |
-+-------------------+
-1 row in set (0.00 sec)
++----------------------------+<br>
+| &nbsp;&nbsp;Tables_in_example |<br>
++----------------------------+<br>
+| &nbsp;&nbsp;dummy&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>
++----------------------------+<br>
+1 row in set (0.00 sec)<br>
 
 Refaire cette manip mais en commençant par le serveur B et en terminant sur le serveur A, pour tester la réplication dans l'autre sens.
 
 ## Erreurs possibles/Debugage :
 
-**1. Si la réplication ne marche pas, écrire `show slave status \G;` :**
+**1. Si la réplication ne marche pas, écrire** `show slave status \G;` **:**
 
 Si alors ces deux lignes s'affiche comme ça :
 
-`Slave_IO_Running: Yes`
-`Slave_SQL_Running: NO`
+`Slave_IO_Running: Yes`<br>
+`Slave_SQL_Running: NO`<br>
 
-Alors :
+Alors :<br>
 
-`stop slave;`
-`SET GLOBAL SQL_SLAVE_SKIP_COUNTER = 1;`  (=1 ou plus si nécéssaire) [nombre d'action que slave va skip]    ATTENTION : si le nombre dépasse le nécessaire alors certaines action ne se ferons pas par le slave!!!
-`start slave;`
+`stop slave;`<br>
+`SET GLOBAL SQL_SLAVE_SKIP_COUNTER = 1;`  (=1 ou plus si nécéssaire) [nombre d'action que slave va skip]<br>
+**ATTENTION : si le nombre dépasse le nécessaire alors certaines action ne se ferons pas par le slave!!!**<br>
+`start slave;`<br>
 
-**2. Si il y a des problèmes a lancer le slave `start slave;` avec cette erreur :**
+**2. Si il y a des problèmes a lancer le slave** `start slave;` **avec cette erreur :**
 
 ERROR 1201 (HY000): Could not initialize master info structure; more error messages can be found in the MySQL error log
 
@@ -242,9 +242,9 @@ alors essayer `reset slave;`
 
 **3. Si lors d'installation on rencontre cette erreur :**
 
-Errors were encountered while processing:
- mysql-server-8.0
+Errors were encountered while processing:<br>
+&nbsp;&nbsp; mysql-server-8.0<br>
 
 Alors :
 
-pkill mysql          Sur le même serveur depuis un autre terminal.
+pkill mysql  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        Sur le même serveur depuis un autre terminal.
