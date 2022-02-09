@@ -48,3 +48,9 @@ serveur3>:/<nom_du_volume> <chemin_du_fichier_a_répliquer>`<br>
 `mount -t glusterfs 172.16.4.130:/media /edx/var/edxapp/media`<br><br>
 **Sur serveur 3 :**<br><br>
 `mount -t glusterfs 172.16.4.131:/media /edx/var/edxapp/media`<br><br>
+
+## Chose a savoirs :
+**ATTENTION : ne pas delete le volume avant de umount sur tout les serveurs ayant ce volume mount(é), sinon le fichier qui n'a pas été umount auras des bugs !**<br>
+<br>
+**Après un reboot il faut retaper la commande** `mount -t ...` **Exemple :**<br>
+`mount -t glusterfs 172.16.4.129:/media /edx/var/edxapp/media`<br>
