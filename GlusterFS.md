@@ -5,13 +5,17 @@
 `systemctl enable glusterd.service`<br>
 ## 2. Configurer la réplication entre 2 serveurs :
 **Sur serveur 1 :**<br><br>
-`gluster peer probe <IP_de_serveur2>`<br>
-`gluster volume create <Nom_du_volume> replica 2 <IP_de_serveur1>:/<Chemin_du_fichier_de_réplication_serveur> <IP_de_serveur2>:/<Chemin_du_fichier_de_réplication_serveur> force`<br>
-`gluster volume start <Nom_du_volume>`<br>
-`mount -t glusterfs <IP_de_koa-pprod-1>:/<nom_du_volume> <chemin_du_fichier_a_répliquer>`<br><br>
+**La commande** `gluster peer probe <IP_de_serveur2>` **sert a connecter les serveurs entre eux.**<br><br>
+`gluster peer probe <IP_de_serveur2>`<br><br>
+**La commande** `gluster volume create <Nom_du_volume> replica 2 ...` **créer le volume de réplication.**<br><br>
+`gluster volume create <Nom_du_volume> replica 2 <IP_de_serveur1>:/<Chemin_du_dossier_de_réplication_serveur> <IP_de_serveur2>:/<Chemin_du_dossier_de_réplication_serveur> force`<br>
+`gluster volume start <Nom_du_volume>`<br><br>
+**La commande** `mount -t glusterfs ...` **est là pour monter le volume.Le `<chemin_du_dossier_a_répliquer>` est le chemin vers le dossier qui sera répliqué**<br><br>
+**ATTENTION : le dossier répliqué perdras toute ses données une fois la commande** `mount` **effectué !!!**<br><br>
+`mount -t glusterfs <IP_de_koa-pprod-1>:/<nom_du_volume> <chemin_du_dossier_a_répliquer>`<br><br>
 **Sur serveur 2 :**<br><br>
 `mount -t glusterfs <IP_de_
-serveur2>:/<nom_du_volume> <chemin_du_fichier_a_répliquer>`
+serveur2>:/<nom_du_volume> <chemin_du_dossier_a_répliquer>`
 ### Exemple :
 **IP de Serveur 1 : `172.16.4.129`**<br>
 **IP de Serveur 2 : `172.16.4.130`**<br><br>
@@ -37,15 +41,15 @@ There are no active volume tasks<br><br></a>
 **Sur serveur 1 :**<br><br>
 `gluster peer probe <IP_de_serveur2>`<br>
 `gluster peer probe <IP_de_serveur3>`<br>
-`gluster volume create <Nom_du_volume> replica 3 <IP_de_serveur1>:/<Chemin_du_fichier_de_réplication_serveur> <IP_de_serveur2>:/<Chemin_du_fichier_de_réplication_serveur> <IP_de_serveur3>:/<Chemin_du_fichier_de_réplication_serveur> force`<br>
+`gluster volume create <Nom_du_volume> replica 3 <IP_de_serveur1>:/<Chemin_du_dossier_de_réplication_serveur> <IP_de_serveur2>:/<Chemin_du_dossier_de_réplication_serveur> <IP_de_serveur3>:/<Chemin_du_dossier_de_réplication_serveur> force`<br>
 `gluster volume start <Nom_du_volume>`<br>
-`mount -t glusterfs <IP_de_koa-pprod-1>:/<nom_du_volume> <chemin_du_fichier_a_répliquer>`<br><br>
+`mount -t glusterfs <IP_de_koa-pprod-1>:/<nom_du_volume> <chemin_du_dossier_a_répliquer>`<br><br>
 **Sur serveur 2 :**<br><br>
 `mount -t glusterfs <IP_de_
-serveur2>:/<nom_du_volume> <chemin_du_fichier_a_répliquer>`<br><br>
+serveur2>:/<nom_du_volume> <chemin_du_dossier_a_répliquer>`<br><br>
 **Sur serveur 3 :**<br><br>
 `mount -t glusterfs <IP_de_
-serveur3>:/<nom_du_volume> <chemin_du_fichier_a_répliquer>`<br>
+serveur3>:/<nom_du_volume> <chemin_du_dossier_a_répliquer>`<br>
 ### Exemple :
 **IP de Serveur 1 : `172.16.4.129`**<br>
 **IP de Serveur 2 : `172.16.4.130`**<br>
@@ -55,7 +59,7 @@ serveur3>:/<nom_du_volume> <chemin_du_fichier_a_répliquer>`<br>
 `gluster peer probe 172.16.4.131`<br>
 `gluster volume create media replica 3 172.16.4.129:/glustered-data2 172.16.4.130:/glustered-data2 172.16.4.131:/glustered-data2 force`<br>
 `gluster volume start media`<br><br>
-**Si le volume a bien été créer la commande** `gluster volume status` **devrait afficher :**<br>
+**Si le volume a bien été créer la commande** `gluster volume status` **devrait afficher :**<br><br>
 <z>root@koa-pprod-1:~# gluster volume status<br>
 Status of volume: edx-themes<br>
 Gluster process&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TCP Port&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RDMA Port&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Online&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pid<br>
@@ -77,7 +81,10 @@ There are no active volume tasks<br><br></z>
 `mount -t glusterfs 172.16.4.131:/media /edx/var/edxapp/media`<br><br>
 
 ## Choses a savoirs :
-**ATTENTION : ne pas delete le volume avant de umount sur tout les serveurs ayant ce volume mount(é), sinon le fichier qui n'a pas été umount auras des bugs !**<br>
+**ATTENTION : ne pas delete le volume avant de umount sur tout les serveurs ayant ce volume monter, sinon le dossier qui n'a pas été umount auras des bugs !**<br>
 <br>
 **Après un reboot il faut retaper la commande** `mount -t ...` **Exemple :**<br>
-`mount -t glusterfs 172.16.4.129:/media /edx/var/edxapp/media`<br>
+`mount -t glusterfs 172.16.4.129:/media /edx/var/edxapp/media`<br><br>
+**Exemple d'un umount avec le volume media**<br><br>
+`umount -l glusterfs 172.16.4.129:/media`<br><br>
+**ATTENTION : le dossier répliqué perdras toute ses données une fois la commande** `mount` **effectué !!!**<br><br>
