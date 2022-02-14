@@ -10,7 +10,7 @@
 **La commande** `gluster volume create <Nom_du_volume> replica 2 ...` **créer le volume de réplication.**<br><br>
 `gluster volume create <Nom_du_volume> replica 2 <IP_de_serveur1>:/<Chemin_du_dossier_de_réplication_serveur> <IP_de_serveur2>:/<Chemin_du_dossier_de_réplication_serveur> force`<br>
 `gluster volume start <Nom_du_volume>`<br><br>
-**La commande** `mount -t glusterfs ...` **est là pour monter le volume.Le `<chemin_du_dossier_a_répliquer>` est le chemin vers le dossier qui sera répliqué**<br><br>
+**La commande** `mount -t glusterfs ...` **est là pour monter le volume. Le** `<chemin_du_dossier_a_répliquer>` **est le chemin vers le dossier qui sera répliqué.**<br><br>
 **ATTENTION : le dossier répliqué perdras toute ses données une fois la commande** `mount` **effectué !!!**<br><br>
 `mount -t glusterfs <IP_de_koa-pprod-1>:/<nom_du_volume> <chemin_du_dossier_a_répliquer>`<br><br>
 **Sur serveur 2 :**<br><br>
@@ -74,6 +74,7 @@ Self-heal Daemon on 172.16.4.131&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Task Status of Volume edx-themes<br>
 -----------------------------------------------------------------------------------------------------------------------<br>
 There are no active volume tasks<br><br></z>
+**ATTENTION : le dossier répliqué perdras toute ses données une fois la commande** `mount` **effectué !!!**<br><br>
 `mount -t glusterfs 172.16.4.129:/media /edx/var/edxapp/media`<br><br>
 **Sur serveur 2 :**<br><br>
 `mount -t glusterfs 172.16.4.130:/media /edx/var/edxapp/media`<br><br>
@@ -83,7 +84,7 @@ There are no active volume tasks<br><br></z>
 ## Choses a savoirs :
 **ATTENTION : ne pas delete le volume avant de umount sur tout les serveurs ayant ce volume monter, sinon le dossier qui n'a pas été umount auras des bugs !**<br>
 <br>
-**Après un reboot il faut retaper la commande** `mount -t ...` **Exemple :**<br>
+**Après un reboot il faut retaper la commande** `mount -t ...` **Exemple :**<br><br>
 `mount -t glusterfs 172.16.4.129:/media /edx/var/edxapp/media`<br><br>
 **Exemple d'un umount avec le volume media**<br><br>
 `umount -l glusterfs 172.16.4.129:/media`<br><br>
