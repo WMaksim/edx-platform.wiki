@@ -128,7 +128,10 @@ Après un reboot il faut taper ces commandes :<br>
 Pour passer un Primary en Secondary : <br>
 
 `mongo`<br>
-`rs.setpDown()`<br>
+`rs.stepDown()`<br>
+## Pour effacer MongoDB :
+`sudo apt purge mongo*`<br>
+`sudo apt autoremove`
 
 # II. Réplication de base de BDD mysql master / master
 
@@ -248,3 +251,6 @@ Errors were encountered while processing:<br>
 Alors :
 
 pkill mysql  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        Sur le même serveur depuis un autre terminal.
+## Pour effacer MySQL :
+`sudo apt purge mysql*`<br>
+`sudo apt autoremove`
