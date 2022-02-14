@@ -89,3 +89,6 @@ There are no active volume tasks<br><br></z>
 **Exemple d'un umount avec le volume media**<br><br>
 `umount -l glusterfs 172.16.4.129:/media`<br><br>
 **ATTENTION : le dossier répliqué perdras toute ses données une fois la commande** `mount` **effectué !!!**<br><br>
+## Pour effacer GlusterFS :
+`sudo apt purge gluster*`<br>
+`sudo apt autoremove`
